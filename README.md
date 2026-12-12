@@ -59,15 +59,44 @@ This library is highly suitable for building business bots, chat automation syst
 
 ## Getting Started
 
-Install the library straight from the repository:
+### Use it in an existing WhatsApp bot
 
-```bash
-npm install github:alva-natsu242/baileys-2026
+Node.js 20+ is required. Most bots import `@whiskeysockets/baileys`, so declare
+the library **under that name** in `package.json` — the import keeps working
+without touching the bot's code:
+
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:baileys-2026@^1.0.0"
+  }
+}
 ```
 
-```bash
-yarn add github:alva-natsu242/baileys-2026
+That alias form needs the package published on npm (see *Publishing* below).
+Before that — or if you prefer GitHub — use the archive URL, which needs
+neither git nor a published package:
+
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz"
+  }
+}
 ```
+
+For a reproducible build, replace `refs/heads/main` with a commit SHA:
+`.../archive/<sha>.tar.gz`.
+
+```bash
+npm install
+# or: bun install / pnpm install / yarn
+```
+
+`"@whiskeysockets/baileys": "baileys-2026"` (without the `npm:` prefix) is not
+valid npm syntax: npm reads the value as a version and fails with `ETARGET`.
+The `github:alva-natsu242/baileys-2026` shorthand also works, but it needs the
+`git` binary on the machine running the install.
 
 Then follow the provided configuration guide. You can also utilize the ready-made example codes to understand how the features work. Use session storage and interactive messaging features to build complete, stable solutions tailored to your business or project needs.
 
@@ -411,6 +440,22 @@ await sock.sendMessage(jid, {
 ```
 
 ---
+
+## Publishing
+
+The package is ready for the public npm registry (`name: baileys-2026`,
+`publishConfig.access: public`). Publishing once enables the alias form above
+for every bot:
+
+```bash
+npm login
+npm publish --access public
+```
+
+Or use the included workflow: add an npm **Automation** token as the
+`NPM_TOKEN` secret in *Settings → Secrets and variables → Actions*, then run
+**Publish to npm** from the Actions tab (or publish a GitHub release).
+Afterwards bump `version` in `package.json` for each release.
 
 ## Why Choose WhatsApp Baileys?
 

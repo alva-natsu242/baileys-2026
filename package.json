@@ -1,7 +1,7 @@
 {
     "name": "baileys-2026",
     "version": "1.0.0",
-    "description": "WhatsApp API Modification By Dentsuproject",
+    "description": "baileys-2026 — WhatsApp Web API library, maintained by Natsu Tech",
     "keywords": [
         "whatsapp",
         "baileys",
@@ -19,7 +19,7 @@
         "url": "https://github.com/alva-natsu242/baileys-2026/issues"
     },
     "license": "MIT",
-    "author": "Dentsuproject",
+    "author": "Natsu Tech",
     "main": "lib/index.js",
     "types": "lib/index.d.ts",
     "files": [

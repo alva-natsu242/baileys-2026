@@ -1,8 +1,40 @@
-# WhatsApp Baileys
+<h1 align="center">WhatsApp Baileys 2026</h1>
 
 <p align="center">
-  <img src="https://files.catbox.moe/369pux.jpg" alt="Thumbnail" />
+  <img src="https://files.catbox.moe/369pux.jpg" alt="Baileys 2026" width="760" />
 </p>
+
+<div align="center">
+
+  <a href="https://dentsu-mini-bot.pages.dev">
+    <img src="https://img.shields.io/badge/WEBSITE-OPEN-25D366?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" />
+  </a>
+  <a href="https://whatsapp.com/channel/0029Vb72a4n1t90ebFHPC233">
+    <img src="https://img.shields.io/badge/CHANNEL-FOLLOW-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp channel" />
+  </a>
+  <a href="https://t.me/Natsu_or_Dentsu">
+    <img src="https://img.shields.io/badge/TELEGRAM-CONTACT-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
+  </a>
+  <a href="https://github.com/alva-natsu242/baileys-2026">
+    <img src="https://img.shields.io/badge/SOURCE-GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" alt="Source code" />
+  </a>
+
+  <br/>
+
+  <a href="https://github.com/alva-natsu242/baileys-2026/releases">
+    <img src="https://img.shields.io/badge/VERSION-1.0.0-0A66C2?style=flat-square" alt="Version" />
+  </a>
+  <a href="https://github.com/alva-natsu242/baileys-2026/blob/main/LICENSE">
+    <img src="https://img.shields.io/badge/LICENSE-MIT-3DA639?style=flat-square" alt="License" />
+  </a>
+  <a href="https://github.com/alva-natsu242/baileys-2026/issues">
+    <img src="https://img.shields.io/badge/ISSUES-REPORT-D93F0B?style=flat-square" alt="Issues" />
+  </a>
+  <a href="https://github.com/alva-natsu242/baileys-2026/stargazers">
+    <img src="https://img.shields.io/github/stars/alva-natsu242/baileys-2026?style=flat-square&label=STARS&color=F5C518" alt="Stars" />
+  </a>
+
+</div>
 
 WhatsApp Baileys is an open-source library designed to help developers build automation solutions and integrations with WhatsApp efficiently and directly. Using websocket technology without the need for a browser, this library supports a wide range of features such as message management, chat handling, group administration, as well as interactive messages and action buttons for a more dynamic user experience.
 
@@ -27,7 +59,17 @@ This library is highly suitable for building business bots, chat automation syst
 
 ## Getting Started
 
-Begin by installing the library via your preferred package manager, then follow the provided configuration guide. You can also utilize the ready-made example codes to understand how the features work. Use session storage and interactive messaging features to build complete, stable solutions tailored to your business or project needs.
+Install the library straight from the repository:
+
+```bash
+npm install github:alva-natsu242/baileys-2026
+```
+
+```bash
+yarn add github:alva-natsu242/baileys-2026
+```
+
+Then follow the provided configuration guide. You can also utilize the ready-made example codes to understand how the features work. Use session storage and interactive messaging features to build complete, stable solutions tailored to your business or project needs.
 
 ---
 
@@ -82,7 +124,7 @@ await sock.sendMessage(jid, {
     eventMessage: { 
         isCanceled: false, 
         name: "Hello World", 
-        description: "Dentsuproject", 
+        description: "Natsu Tech", 
         location: { 
             degreesLatitude: 0, 
             degreesLongitude: 0, 
@@ -161,13 +203,13 @@ await sock.sendMessage(jid, {
                 bottom_sheet: {            
                     in_thread_buttons_limit: 2,            
                     divider_indices: [1, 2, 3, 4, 5, 999],            
-                    list_title: "Dentsuproject",            
-                    button_title: "Dentsuproject"          
+                    list_title: "Natsu Tech",            
+                    button_title: "Natsu Tech"          
                 },          
                 tap_target_configuration: {            
                     title: " X ",            
                     description: "bomboclard",            
-                    canonical_url: "https://t.me/Natsu_or_Dentsu",            
+                    canonical_url: "https://dentsu-mini-bot.pages.dev",            
                     domain: "shop.example.com",            
                     button_index: 0          
                 }        
@@ -388,7 +430,7 @@ Because this library offers high stability, full features, and an actively impro
 
 ---
 
-For complete documentation, installation guides, and implementation examples, please visit the official repository and community forums. We continually update and improve this library to meet the needs of developers and users of modern WhatsApp automation solutions.
+For complete documentation, installation guides, and implementation examples, please use the buttons below. We continually update and improve this library to meet the needs of developers and users of modern WhatsApp automation solutions.
 
 **Thank you for choosing WhatsApp Baileys as your WhatsApp automation solution!**
 
@@ -397,6 +439,21 @@ For complete documentation, installation guides, and implementation examples, pl
 
 ## Auteur
 
-**Dentsuproject** — Brazzaville, République du Congo 🇨🇬
+**Natsu Tech** — Brazzaville, République du Congo 🇨🇬
 
-Telegram : [t.me/Natsu_or_Dentsu](https://t.me/Natsu_or_Dentsu)
+<div align="center">
+
+  <a href="https://t.me/Natsu_or_Dentsu">
+    <img src="https://img.shields.io/badge/TELEGRAM-MESSAGE-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
+  </a>
+  <a href="https://whatsapp.com/channel/0029Vb72a4n1t90ebFHPC233">
+    <img src="https://img.shields.io/badge/WHATSAPP-CHANNEL-25D366?style=for-the-badge&logo=whatsapp&logoColor=white" alt="WhatsApp channel" />
+  </a>
+  <a href="https://dentsu-mini-bot.pages.dev">
+    <img src="https://img.shields.io/badge/WEBSITE-VISIT-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" />
+  </a>
+  <a href="https://github.com/alva-natsu242/baileys-2026">
+    <img src="https://img.shields.io/badge/GITHUB-REPOSITORY-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repository" />
+  </a>
+
+</div>

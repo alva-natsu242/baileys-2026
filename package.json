@@ -10,10 +10,13 @@
         "whatsapp-group",
         "botwa"
     ],
-    "homepage": "https://github.com/Dentsuproject/baileys-2026",
+    "homepage": "https://github.com/alva-natsu242/baileys-2026",
     "repository": {
         "type": "git",
-        "url": "git+https://github.com/Dentsuproject/baileys-2026.git"
+        "url": "git+https://github.com/alva-natsu242/baileys-2026.git"
+    },
+    "bugs": {
+        "url": "https://github.com/alva-natsu242/baileys-2026/issues"
     },
     "license": "MIT",
     "author": "Dentsuproject",

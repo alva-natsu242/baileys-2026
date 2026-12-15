@@ -98,6 +98,48 @@ valid npm syntax: npm reads the value as a version and fails with `ETARGET`.
 The `github:alva-natsu242/baileys-2026` shorthand also works, but it needs the
 `git` binary on the machine running the install.
 
+### Several npm names in one `package.json`
+
+A project can depend on this library under as many names as it needs (one per
+role: main bot, view-once decoding, tests…). **Once the package is published**,
+use one alias per name — each alias is free and npm installs a single shared
+copy:
+
+```bash
+npm install @whiskeysockets/baileys@npm:baileys-2026@^1.0.0
+npm install baileys-lid@npm:baileys-2026@^1.0.0
+npm install baileys-vv@npm:baileys-2026@^1.0.0
+```
+
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "npm:baileys-2026@^1.0.0",
+    "baileys-lid": "npm:baileys-2026@^1.0.0",
+    "baileys-vv": "npm:baileys-2026@^1.0.0"
+  }
+}
+```
+
+`npm:` aliases **only work for registry packages**: `npm:https://…tar.gz` and
+`npm:github:…` are rejected with `aliases only work for registry deps`.
+
+Before the first publish, the same thing is possible with archive URLs — one
+entry per name, each pointing at the same tarball. npm installs one copy **per
+name**:
+
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz",
+    "baileys-lid": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz"
+  }
+}
+```
+
+Check what was installed with `npm ls --depth=0` (and `npm ls baileys-2026` to
+see which versions sit at each name).
+
 Then follow the provided configuration guide. You can also utilize the ready-made example codes to understand how the features work. Use session storage and interactive messaging features to build complete, stable solutions tailored to your business or project needs.
 
 ---

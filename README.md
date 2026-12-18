@@ -15,24 +15,14 @@
   <a href="https://t.me/Natsu_or_Dentsu">
     <img src="https://img.shields.io/badge/TELEGRAM-CONTACT-26A5E4?style=for-the-badge&logo=telegram&logoColor=white" alt="Telegram" />
   </a>
-  <a href="https://github.com/alva-natsu242/baileys-2026">
-    <img src="https://img.shields.io/badge/SOURCE-GITHUB-181717?style=for-the-badge&logo=github&logoColor=white" alt="Source code" />
+  <a href="https://www.npmjs.com/package/baileys-2026">
+    <img src="https://img.shields.io/badge/NPM-PACKAGE-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm package" />
   </a>
 
   <br/>
 
-  <a href="https://github.com/alva-natsu242/baileys-2026/releases">
-    <img src="https://img.shields.io/badge/VERSION-1.1.0-0A66C2?style=flat-square" alt="Version" />
-  </a>
-  <a href="https://github.com/alva-natsu242/baileys-2026/blob/main/LICENSE">
-    <img src="https://img.shields.io/badge/LICENSE-MIT-3DA639?style=flat-square" alt="License" />
-  </a>
-  <a href="https://github.com/alva-natsu242/baileys-2026/issues">
-    <img src="https://img.shields.io/badge/ISSUES-REPORT-D93F0B?style=flat-square" alt="Issues" />
-  </a>
-  <a href="https://github.com/alva-natsu242/baileys-2026/stargazers">
-    <img src="https://img.shields.io/github/stars/alva-natsu242/baileys-2026?style=flat-square&label=STARS&color=F5C518" alt="Stars" />
-  </a>
+  <img src="https://img.shields.io/badge/VERSION-1.1.1-0A66C2?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/LICENSE-MIT-3DA639?style=flat-square" alt="License" />
 
 </div>
 
@@ -59,109 +49,40 @@ This library is highly suitable for building business bots, chat automation syst
 
 ## Getting Started
 
-### Use it in an existing WhatsApp bot
+### Install
 
-Node.js 20+ is required. Most bots import `@whiskeysockets/baileys`, so declare
-the library **under that name** in `package.json` — the import keeps working
-without touching the bot's code:
-
-```json
-{
-  "dependencies": {
-    "@whiskeysockets/baileys": "npm:baileys-2026@^1.0.0"
-  }
-}
-```
-
-That alias form needs the package published on npm (see *Publishing* below).
-Before that — or if you prefer GitHub — use the archive URL, which needs
-neither git nor a published package:
-
-```json
-{
-  "dependencies": {
-    "@whiskeysockets/baileys": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz"
-  }
-}
-```
-
-For a reproducible build, replace `refs/heads/main` with a commit SHA:
-`.../archive/<sha>.tar.gz`.
+Node.js 20+ is required. The package is on npm: [baileys-2026](https://www.npmjs.com/package/baileys-2026).
 
 ```bash
-npm install
-# or: bun install / pnpm install / yarn
-```
-
-`"@whiskeysockets/baileys": "baileys-2026"` (without the `npm:` prefix) is not
-valid npm syntax: npm reads the value as a version and fails with `ETARGET`.
-The `github:alva-natsu242/baileys-2026` shorthand also works, but it needs the
-`git` binary on the machine running the install.
-
-So the library does not depend on npm alone — every name works with GitHub too,
-without any `npm:` prefix:
-
-```json
-{
-  "dependencies": {
-    "@whiskeysockets/baileys": "github:alva-natsu242/baileys-2026",
-    "baileys-lid": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz"
-  }
-}
-```
-
-| Value in `package.json` under `@whiskeysockets/baileys` | Needs npm registry | Needs `git` |
-| - | - | - |
-| `npm:baileys-2026@^1.0.0` | yes | no |
-| `https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz` | no | no |
-| `https://github.com/alva-natsu242/baileys-2026/archive/<sha>.tar.gz` (version figée) | no | no |
-| `github:alva-natsu242/baileys-2026` | no | yes |
-| `baileys-2026` (nu) | — | — |
-
-> `"baileys-2026"` seul est invalide (npm répond `ETARGET`) : il faut soit le
-> préfixe `npm:`, soit l'URL GitHub, soit `github:`.
-
-### Several npm names in one `package.json`
-
-A project can depend on this library under as many names as it needs (one per
-role: main bot, view-once decoding, tests…). **Once the package is published**,
-use one alias per name — each alias is free and npm installs a single shared
-copy:
-
-```bash
-npm install @whiskeysockets/baileys@npm:baileys-2026@^1.0.0
-npm install baileys-lid@npm:baileys-2026@^1.0.0
-npm install baileys-vv@npm:baileys-2026@^1.0.0
+npm install baileys-2026           # latest
+npm install baileys-2026@1.1.1     # exact version
 ```
 
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:baileys-2026@^1.0.0",
-    "baileys-lid": "npm:baileys-2026@^1.0.0",
-    "baileys-vv": "npm:baileys-2026@^1.0.0"
+    "baileys-2026": "^1.1.1"
   }
 }
 ```
 
-`npm:` aliases **only work for registry packages**: `npm:https://…tar.gz` and
-`npm:github:…` are rejected with `aliases only work for registry deps`.
+```js
+const { default: makeWASocket, useMultiFileAuthState } = require('baileys-2026')
+```
 
-Before the first publish, the same thing is possible with archive URLs — one
-entry per name, each pointing at the same tarball. npm installs one copy **per
-name**:
+A bot that imports `@whiskeysockets/baileys` can keep that name with an npm alias (the `npm:` prefix is required):
 
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz",
-    "baileys-lid": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz"
+    "@whiskeysockets/baileys": "npm:baileys-2026@^1.1.1"
   }
 }
 ```
 
-Check what was installed with `npm ls --depth=0` (and `npm ls baileys-2026` to
-see which versions sit at each name).
+`"@whiskeysockets/baileys": "baileys-2026"` without `npm:` is not valid npm syntax (npm answers `ETARGET`). Another name works the same way, e.g. `"baileys-lid": "npm:baileys-2026@^1.1.1"`.
+
+Then run `npm install` (or `bun install` / `pnpm install` / `yarn`).
 
 Then follow the provided configuration guide. You can also utilize the ready-made example codes to understand how the features work. Use session storage and interactive messaging features to build complete, stable solutions tailored to your business or project needs.
 
@@ -639,8 +560,8 @@ For complete documentation, installation guides, and implementation examples, pl
   <a href="https://dentsu-mini-bot.pages.dev">
     <img src="https://img.shields.io/badge/WEBSITE-VISIT-0A66C2?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Website" />
   </a>
-  <a href="https://github.com/alva-natsu242/baileys-2026">
-    <img src="https://img.shields.io/badge/GITHUB-REPOSITORY-181717?style=for-the-badge&logo=github&logoColor=white" alt="Repository" />
+  <a href="https://www.npmjs.com/package/baileys-2026">
+    <img src="https://img.shields.io/badge/NPM-PACKAGE-CB3837?style=for-the-badge&logo=npm&logoColor=white" alt="npm package" />
   </a>
 
 </div>

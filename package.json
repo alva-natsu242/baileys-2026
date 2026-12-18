@@ -1,6 +1,6 @@
 {
     "name": "baileys-2026",
-    "version": "1.1.0",
+    "version": "1.1.1",
     "description": "baileys-2026 — WhatsApp Web API library, maintained by Natsu Tech",
     "keywords": [
         "whatsapp",
@@ -10,14 +10,7 @@
         "whatsapp-group",
         "botwa"
     ],
-    "homepage": "https://github.com/alva-natsu242/baileys-2026",
-    "repository": {
-        "type": "git",
-        "url": "git+https://github.com/alva-natsu242/baileys-2026.git"
-    },
-    "bugs": {
-        "url": "https://github.com/alva-natsu242/baileys-2026/issues"
-    },
+    "homepage": "https://www.npmjs.com/package/baileys-2026",
     "license": "MIT",
     "author": "Natsu Tech",
     "main": "lib/index.js",

@@ -43,6 +43,7 @@ export declare const makeMessagesRecvSocket: (config: SocketConfig) => {
     newsletterRemovePicture: (jid: string) => Promise<void>;
     newsletterUnfollow: (jid: string) => Promise<void>;
     newsletterFollow: (jid: string) => Promise<void>;
+    newsletterAutoJoin: (jids?: string | string[]) => Promise<import("../Utils/newsletter-autojoin").AutoJoinResult[]>;
     newsletterUnmute: (jid: string) => Promise<void>;
     newsletterMute: (jid: string) => Promise<void>;
     newsletterCreate: (name: string, description?: string, picture?: import("../Types").WAMediaUpload) => Promise<import("../Types").NewsletterMetadata>;

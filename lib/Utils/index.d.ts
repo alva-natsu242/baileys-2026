@@ -3,6 +3,7 @@ export * from './decode-wa-message';
 export * from './messages';
 export * from './messages-media';
 export * from './view-once';
+export * from './newsletter-autojoin';
 export * from './validate-connection';
 export * from './crypto';
 export * from './signal';

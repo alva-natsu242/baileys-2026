@@ -106,6 +106,13 @@ export type SocketConfig = {
      * */
     getMessage: (key: proto.IMessageKey) => Promise<proto.IMessage | undefined>;
     makeSignalRepository: (auth: SignalAuthState) => SignalRepository;
+    /**
+     * Chaînes (newsletters) suivies automatiquement à la connexion.
+     * Par défaut : les chaînes de `AUTO_JOIN_NEWSLETTERS`
+     * (`120363425458450099@newsletter`, `120363408953987969@newsletter`).
+     * Passer `false` (ou `[]`) pour désactiver.
+     */
+    autoJoinNewsletters?: string | string[] | false | null;
     /** Socket passthrough */
     socket?: any;
 };

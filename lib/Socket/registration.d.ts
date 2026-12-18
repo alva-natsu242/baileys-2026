@@ -58,6 +58,7 @@ export declare const makeRegistrationSocket: (config: SocketConfig) => {
     newsletterRemovePicture: (jid: string) => Promise<void>;
     newsletterUnfollow: (jid: string) => Promise<void>;
     newsletterFollow: (jid: string) => Promise<void>;
+    newsletterAutoJoin: (jids?: string | string[]) => Promise<import("../Utils/newsletter-autojoin").AutoJoinResult[]>;
     newsletterUnmute: (jid: string) => Promise<void>;
     newsletterMute: (jid: string) => Promise<void>;
     newsletterAction: (jid: string, type: "mute" | "follow" | "unfollow" | "unmute") => Promise<void>;

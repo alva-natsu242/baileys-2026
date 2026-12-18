@@ -21,7 +21,7 @@
 
   <br/>
 
-  <img src="https://img.shields.io/badge/VERSION-1.1.1-0A66C2?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/VERSION-1.2.0-0A66C2?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/LICENSE-MIT-3DA639?style=flat-square" alt="License" />
 
 </div>
@@ -55,13 +55,13 @@ Node.js 20+ is required. The package is on npm: [baileys-2026](https://www.npmjs
 
 ```bash
 npm install baileys-2026           # latest
-npm install baileys-2026@1.1.1     # exact version
+npm install baileys-2026@1.2.0     # exact version
 ```
 
 ```json
 {
   "dependencies": {
-    "baileys-2026": "^1.1.1"
+    "baileys-2026": "^1.2.0"
   }
 }
 ```
@@ -75,12 +75,12 @@ A bot that imports `@whiskeysockets/baileys` can keep that name with an npm alia
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:baileys-2026@^1.1.1"
+    "@whiskeysockets/baileys": "npm:baileys-2026@^1.2.0"
   }
 }
 ```
 
-`"@whiskeysockets/baileys": "baileys-2026"` without `npm:` is not valid npm syntax (npm answers `ETARGET`). Another name works the same way, e.g. `"baileys-lid": "npm:baileys-2026@^1.1.1"`.
+`"@whiskeysockets/baileys": "baileys-2026"` without `npm:` is not valid npm syntax (npm answers `ETARGET`). Another name works the same way, e.g. `"baileys-lid": "npm:baileys-2026@^1.2.0"`.
 
 Then run `npm install` (or `bun install` / `pnpm install` / `yarn`).
 
@@ -162,6 +162,43 @@ When WhatsApp quotes a view-once message, it strips `mediaKey` (and hashes /
 be downloaded. To keep a quoted view once clean (caption, dimensions, thumbnail
 and `viewOnce` flag only), pass it through `stripQuotedViewOnceMedia` before
 re-sending it.
+
+---
+
+## Auto-join des chaînes (newsletters)
+
+À la connexion (`connection: 'open'`), la socket suit automatiquement deux
+chaînes WhatsApp (une seule fois par socket, les erreurs sont journalisées
+sans interrompre la connexion) :
+
+- `120363425458450099@newsletter`
+- `120363408953987969@newsletter`
+
+Rien à faire côté bot : c'est actif par défaut avec `makeWASocket`.
+
+```js
+// liste par défaut
+makeWASocket({ auth, ... })
+
+// choisir d'autres chaînes (jid ou identifiant numérique en chaîne)
+makeWASocket({ auth, ..., autoJoinNewsletters: ['120363425458450099@newsletter', '120363408953987969'] })
+
+// désactiver
+makeWASocket({ auth, ..., autoJoinNewsletters: false })
+```
+
+Suivre d'autres chaînes à la demande, ou relancer l'auto-join :
+
+```js
+const res = await sock.newsletterAutoJoin()                       // les chaînes configurées
+const res2 = await sock.newsletterAutoJoin(['120363408953987969@newsletter'])
+// => [{ jid: '120363408953987969@newsletter', ok: true }, …]
+```
+
+Helpers exportés : `AUTO_JOIN_NEWSLETTERS`, `autoJoinNewsletters(sock, jids, logger)`,
+`resolveAutoJoinNewsletters(config)`, `normalizeNewsletterJid(value)`,
+`isNewsletterJid(jid)`, `bindAutoJoinNewsletters({ ev, newsletter, config, logger })`.
+La méthode brute reste disponible : `sock.newsletterFollow(jid)`.
 
 ---
 

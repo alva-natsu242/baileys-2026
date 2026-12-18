@@ -11,11 +11,17 @@ import { MEDIA_HKDF_KEY_MAPPING } from '../Defaults';
 import type { GroupMetadata } from './GroupMetadata';
 import { CacheStore } from './Socket';
 export { proto as WAProto };
-export type WAMessage = proto.IWebMessageInfo;
+export type WAMessage = proto.IWebMessageInfo & {
+    /** Type du jeton view_once="read"|"write" porté par le nœud &lt;enc&gt; (synchronisation entre appareils). */
+    viewOnceType?: 'read' | 'write';
+};
 export type WAMessageContent = proto.IMessage;
 export type WAContactMessage = proto.Message.IContactMessage;
 export type WAContactsArrayMessage = proto.Message.IContactsArrayMessage;
-export type WAMessageKey = proto.IMessageKey;
+export type WAMessageKey = proto.IMessageKey & {
+    /** Vrai quand le message a été signalé comme vue unique non disponible (stanza unavailable[type="view_once"]). */
+    isViewOnce?: boolean;
+};
 export type WATextMessage = proto.Message.IExtendedTextMessage;
 export type WAContextInfo = proto.IContextInfo;
 export type WALocationMessage = proto.Message.ILocationMessage;
@@ -63,6 +69,12 @@ type Contextable = {
 };
 type ViewOnce = {
     viewOnce?: boolean;
+    /**
+     * Génération de l'emballage vue unique à l'envoi :
+     * 'legacy' (défaut, viewOnceMessage), 'v2', 'v2Extension',
+     * 'inline' (champ viewOnce seul, comportement WhatsApp actuel) ou 'auto'.
+     */
+    viewOnceVersion?: 'legacy' | 'v1' | 'v2' | 'v2Extension' | 'inline' | 'auto' | 0 | 1 | 2 | 3;
 };
 type Buttonable = {
     /** add buttons to the message  */

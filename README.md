@@ -22,7 +22,7 @@
   <br/>
 
   <a href="https://github.com/alva-natsu242/baileys-2026/releases">
-    <img src="https://img.shields.io/badge/VERSION-1.0.0-0A66C2?style=flat-square" alt="Version" />
+    <img src="https://img.shields.io/badge/VERSION-1.1.0-0A66C2?style=flat-square" alt="Version" />
   </a>
   <a href="https://github.com/alva-natsu242/baileys-2026/blob/main/LICENSE">
     <img src="https://img.shields.io/badge/LICENSE-MIT-3DA639?style=flat-square" alt="License" />
@@ -98,6 +98,29 @@ valid npm syntax: npm reads the value as a version and fails with `ETARGET`.
 The `github:alva-natsu242/baileys-2026` shorthand also works, but it needs the
 `git` binary on the machine running the install.
 
+So the library does not depend on npm alone — every name works with GitHub too,
+without any `npm:` prefix:
+
+```json
+{
+  "dependencies": {
+    "@whiskeysockets/baileys": "github:alva-natsu242/baileys-2026",
+    "baileys-lid": "https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz"
+  }
+}
+```
+
+| Value in `package.json` under `@whiskeysockets/baileys` | Needs npm registry | Needs `git` |
+| - | - | - |
+| `npm:baileys-2026@^1.0.0` | yes | no |
+| `https://github.com/alva-natsu242/baileys-2026/archive/refs/heads/main.tar.gz` | no | no |
+| `https://github.com/alva-natsu242/baileys-2026/archive/<sha>.tar.gz` (version figée) | no | no |
+| `github:alva-natsu242/baileys-2026` | no | yes |
+| `baileys-2026` (nu) | — | — |
+
+> `"baileys-2026"` seul est invalide (npm répond `ETARGET`) : il faut soit le
+> préfixe `npm:`, soit l'URL GitHub, soit `github:`.
+
 ### Several npm names in one `package.json`
 
 A project can depend on this library under as many names as it needs (one per
@@ -141,6 +164,83 @@ Check what was installed with `npm ls --depth=0` (and `npm ls baileys-2026` to
 see which versions sit at each name).
 
 Then follow the provided configuration guide. You can also utilize the ready-made example codes to understand how the features work. Use session storage and interactive messaging features to build complete, stable solutions tailored to your business or project needs.
+
+---
+
+## View Once (vue unique)
+
+The library now mirrors the behaviour observed in recent WhatsApp builds
+(Android 2.26.41.6) for view-once media:
+
+- **Wrappers** `viewOnceMessage` (37), `viewOnceMessageV2` (55) and
+  `viewOnceMessageV2Extension` (59) — all `{ message }` envelopes.
+- **Inline flag** `viewOnce` directly on `imageMessage`, `videoMessage`,
+  `audioMessage` and `extendedTextMessage` (no wrapper) — what current
+  WhatsApp clients send by default.
+- **Generic unwrapping** shared with `ephemeralMessage`, `editedMessage`,
+  `documentWithCaptionMessage`, `groupMentionedMessage`, `botInvokeMessage`, …
+  A view-once message and a disappearing message can wrap each other in any
+  order.
+- **Unavailable signalling**: `<unavailable type="view_once">` marks the
+  message key with `isViewOnce`, and `<unavailable type="view_once_unavailable_fanout">`
+  (plus the bot/hosted fanout types) no longer triggers a placeholder resend.
+- **Wire tokens** `view_once_read` / `view_once_write` are in the binary
+  dictionary; `<enc view_once="read"|"write">` is exposed as
+  `fullMessage.viewOnceType`.
+
+### Sending
+
+`viewOnce: true` still wraps in `viewOnceMessage` by default (unchanged). Pick
+another generation with `viewOnceVersion`:
+
+```js
+// legacy wrapper (default)
+await sock.sendMessage(jid, { image: { url: './photo.jpg' }, caption: 'hello', viewOnce: true })
+
+// only the inline flag, like WhatsApp does today
+await sock.sendMessage(jid, { image: { url: './photo.jpg' }, caption: 'hello', viewOnce: true, viewOnceVersion: 'inline' })
+
+// other wrappers
+await sock.sendMessage(jid, { video: { url: './clip.mp4' }, viewOnce: true, viewOnceVersion: 'v2' })
+await sock.sendMessage(jid, { video: { url: './clip.mp4' }, viewOnce: true, viewOnceVersion: 'v2Extension' })
+// 'auto' = inline for media/text, legacy wrapper for buttons/interactive/list
+```
+
+Buttons, interactive, list and template messages cannot carry the inline flag,
+so they always fall back to the `viewOnceMessage` wrapper (future-proof
+envelope).
+
+### Receiving and helpers
+
+Everything is exported from the package root (and `Utils`):
+
+```js
+const {
+  isViewOnceMessage,      // true if wrapper and/or inline flag
+  getViewOnceInfo,        // { isViewOnce, version, wrapped, inline, contentType, content, mediaType, hasMediaKey }
+  getViewOnceMedia,       // { type: 'image'|'video'|'audio'|'text', message, ... } or null
+  getViewOnceWrapper,     // { key: 'viewOnceMessageV2', version: 'v2', message }
+  unwrapMessageContent,   // recursive unwrapping (same as normalizeMessageContent)
+  wrapViewOnceMessage,    // (content, { version }) -> wrapped content
+  stripQuotedViewOnceMedia, // removes mediaKey / fileSha256 / fileEncSha256 / directPath from a quoted view once
+  getViewOnceType,        // attrs.view_once 'read' | 'write'
+  shouldSkipPlaceholderResend,
+  isViewOnceUnavailableType
+} = require('baileys-2026')
+```
+
+`normalizeMessageContent` and `extractMessageContent` already unwrap view-once
+messages (wrapper or inline), so code that does
+`const msg = normalizeMessageContent(m.message)` keeps working.
+
+#### "Cannot derive from empty media key"
+
+When WhatsApp quotes a view-once message, it strips `mediaKey` (and hashes /
+`directPath`) from the quoted copy. `downloadContentFromMessage` then throws
+`Cannot derive from empty media key`. This is expected — the quoted copy cannot
+be downloaded. To keep a quoted view once clean (caption, dimensions, thumbnail
+and `viewOnce` flag only), pass it through `stripQuotedViewOnceMedia` before
+re-sending it.
 
 ---
 

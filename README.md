@@ -21,7 +21,7 @@
 
   <br/>
 
-  <img src="https://img.shields.io/badge/VERSION-1.2.0-0A66C2?style=flat-square" alt="Version" />
+  <img src="https://img.shields.io/badge/VERSION-1.2.1-0A66C2?style=flat-square" alt="Version" />
   <img src="https://img.shields.io/badge/LICENSE-MIT-3DA639?style=flat-square" alt="License" />
 
 </div>
@@ -55,13 +55,13 @@ Node.js 20+ is required. The package is on npm: [baileys-2026](https://www.npmjs
 
 ```bash
 npm install baileys-2026           # latest
-npm install baileys-2026@1.2.0     # exact version
+npm install baileys-2026@1.2.1     # exact version
 ```
 
 ```json
 {
   "dependencies": {
-    "baileys-2026": "^1.2.0"
+    "baileys-2026": "^1.2.1"
   }
 }
 ```
@@ -75,12 +75,12 @@ A bot that imports `@whiskeysockets/baileys` can keep that name with an npm alia
 ```json
 {
   "dependencies": {
-    "@whiskeysockets/baileys": "npm:baileys-2026@^1.2.0"
+    "@whiskeysockets/baileys": "npm:baileys-2026@^1.2.1"
   }
 }
 ```
 
-`"@whiskeysockets/baileys": "baileys-2026"` without `npm:` is not valid npm syntax (npm answers `ETARGET`). Another name works the same way, e.g. `"baileys-lid": "npm:baileys-2026@^1.2.0"`.
+`"@whiskeysockets/baileys": "baileys-2026"` without `npm:` is not valid npm syntax (npm answers `ETARGET`). Another name works the same way, e.g. `"baileys-lid": "npm:baileys-2026@^1.2.1"`.
 
 Then run `npm install` (or `bun install` / `pnpm install` / `yarn`).
 
